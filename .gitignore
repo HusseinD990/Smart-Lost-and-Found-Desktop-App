@@ -2,3 +2,4 @@ target/
 config.properties
 .vscode/
 *.class
+src/main/java/com/lostandfound/DbCheck.java

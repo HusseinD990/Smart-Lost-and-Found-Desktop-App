@@ -65,6 +65,25 @@ public class NotificationDAO {
         return list;
     }
 
+    public java.util.Optional<Notification> findById(int notificationId)
+    {
+        String sql = "SELECT notification_id, user_id, type, message, related_id, is_read, created_at "
+                   + "FROM notifications WHERE notification_id = ?";
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql))
+        {
+            ps.setInt(1, notificationId);
+            try (ResultSet rs = ps.executeQuery())
+            {
+                return rs.next() ? java.util.Optional.of(mapRow(rs)) : java.util.Optional.empty();
+            }
+        }
+        catch (SQLException e)
+        {
+            throw new DataAccessException("Could not load notification", e);
+        }
+    }
+
     public int countUnread(int userId)
     {
         String sql = "SELECT COUNT(*) FROM notifications WHERE user_id = ? AND is_read = FALSE";
