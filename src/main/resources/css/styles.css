@@ -292,3 +292,65 @@
 .text-area {
     -fx-padding: 2;
 }
+
+/* ---------- Badges (type and status pills) ---------- */
+
+.badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 9;
+    -fx-background-radius: 999;
+}
+
+.badge-lost         { -fx-background-color: #fee2e2; -fx-text-fill: #b91c1c; }
+.badge-found        { -fx-background-color: #dcfce7; -fx-text-fill: #15803d; }
+
+.badge-open         { -fx-background-color: #dbeafe; -fx-text-fill: #1d4ed8; }
+.badge-resolved     { -fx-background-color: #ede9fe; -fx-text-fill: #6d28d9; }
+.badge-returned     { -fx-background-color: #ccfbf1; -fx-text-fill: #0f766e; }
+.badge-expired      { -fx-background-color: #f1f5f9; -fx-text-fill: #64748b; }
+.badge-closed       { -fx-background-color: #e2e8f0; -fx-text-fill: #334155; }
+
+.badge-pending      { -fx-background-color: #fef3c7; -fx-text-fill: #b45309; }
+.badge-under-review { -fx-background-color: #dbeafe; -fx-text-fill: #1d4ed8; }
+.badge-approved     { -fx-background-color: #dcfce7; -fx-text-fill: #15803d; }
+.badge-rejected     { -fx-background-color: #fee2e2; -fx-text-fill: #b91c1c; }
+
+/* ---------- Report gallery ---------- */
+
+.gallery {
+    -fx-padding: 2 2 20 2;
+}
+
+.report-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -border;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+}
+
+.report-card:hover {
+    -fx-border-color: -primary;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.12), 14, 0, 0, 4);
+}
+
+.card-image {
+    -fx-background-color: linear-gradient(to bottom right, #e2e8f0, #f1f5f9);
+}
+
+.card-placeholder {
+    -fx-font-size: 46px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #94a3b8;
+}
+
+.card-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.empty-state {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 15px;
+}

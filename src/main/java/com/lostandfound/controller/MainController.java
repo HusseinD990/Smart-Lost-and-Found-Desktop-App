@@ -96,7 +96,7 @@ public class MainController {
     @FXML
     public void showBrowse()
     {
-        openTopLevel(browseButton, () -> showPlaceholder("Browse Reports"));
+        openTopLevel(browseButton, () -> showPage("/fxml/browse.fxml"));
     }
 
     @FXML
@@ -134,11 +134,41 @@ public class MainController {
         navigate(() -> openReportForm(report.getReportType(), report));
     }
 
+    /** Opens the full view of one report. */
+    public void openReportDetail(int reportId)
+    {
+        setActive(null);
+        navigate(() -> {
+            ReportDetailController detail = showPage("/fxml/report_detail.fxml");
+            detail.init(reportId);
+        });
+    }
+
+    /** Browse page with "Only my reports" ticked. */
+    public void showMyReports()
+    {
+        openTopLevel(browseButton, () -> {
+            BrowseController browse = showPage("/fxml/browse.fxml");
+            browse.showOnlyMine();
+        });
+    }
+
     /** Called by the report form after a successful save. */
     public void onReportSaved(ItemReport report, boolean created)
     {
-        FxUtil.showInfo(created ? "Your report was submitted." : "Your changes were saved.");
-        showDashboard();
+        if (created)
+        {
+            FxUtil.showInfo("Your report was submitted.");
+            // Start a fresh history so "Back" doesn't return to the filled-in form
+            history.clear();
+            currentPage = null;
+            openReportDetail(report.getReportId());
+        }
+        else
+        {
+            // Leave the form and reload the page we came from (the report details)
+            goBack();
+        }
     }
 
     /** Goes back to the previous page (the dashboard if there is none). */
