@@ -2,6 +2,7 @@ package com.lostandfound.util;
 
 import com.lostandfound.dao.DataAccessException;
 import com.lostandfound.service.ServiceException;
+import com.lostandfound.tasks.BackgroundExecutor;
 import javafx.concurrent.Task;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
@@ -36,9 +37,7 @@ public final class FxUtil {
         task.setOnSucceeded(e -> onSuccess.accept(task.getValue()));
         task.setOnFailed(e -> onError.accept(task.getException()));
 
-        Thread thread = new Thread(task, "background-task");
-        thread.setDaemon(true); // does not keep the app alive after the window closes
-        thread.start();
+        BackgroundExecutor.execute(task); // shared pool of worker threads
         return task;
     }
 

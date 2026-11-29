@@ -1,7 +1,8 @@
 package com.lostandfound.view.components;
 
 import com.lostandfound.model.ItemReport;
-import com.lostandfound.util.ImagePreview;
+import com.lostandfound.tasks.ThumbnailLoader;
+import javafx.animation.FadeTransition;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -12,6 +13,8 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
+
+import javafx.util.Duration;
 
 import java.time.format.DateTimeFormatter;
 import java.util.function.Consumer;
@@ -99,13 +102,15 @@ public class ReportCard extends VBox {
         clip.setArcHeight(20);
         box.setClip(clip);
 
-        // Simple version: JavaFX loads the file in the background (Image backgroundLoading = true)
-        Image image = ImagePreview.load(report.getImagePath(), WIDTH * 2, IMAGE_HEIGHT * 2);
-        if (image != null)
-        {
+        // The photo is read and scaled on a background thread; the placeholder shows until then
+        ThumbnailLoader.load(report.getImagePath(), WIDTH * 2, IMAGE_HEIGHT * 2, image -> {
             imageView.setImage(image);
             placeholder.setVisible(false);
-        }
+            FadeTransition fadeIn = new FadeTransition(Duration.millis(250), imageView);
+            fadeIn.setFromValue(0);
+            fadeIn.setToValue(1);
+            fadeIn.play();
+        });
         return box;
     }
 }

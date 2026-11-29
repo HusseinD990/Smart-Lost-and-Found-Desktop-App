@@ -46,6 +46,7 @@ public class MainController {
     @FXML private Button claimsButton;
     @FXML private Button notificationsButton;
     @FXML private Button reviewClaimsButton;
+    @FXML private Button dataButton;
 
     private List<Button> navButtons;
 
@@ -76,7 +77,7 @@ public class MainController {
         reviewClaimsButton.setManaged(user.isAdmin());
 
         navButtons = List.of(dashboardButton, reportLostButton, reportFoundButton,
-                browseButton, claimsButton, notificationsButton, reviewClaimsButton);
+                browseButton, claimsButton, notificationsButton, dataButton, reviewClaimsButton);
 
         // Unread badge on the Notifications button, refreshed regularly
         unreadBadge.getStyleClass().add("nav-badge");
@@ -157,6 +158,12 @@ public class MainController {
     public void showNotifications()
     {
         openTopLevel(notificationsButton, () -> showPage("/fxml/notifications.fxml"));
+    }
+
+    @FXML
+    public void showDataTools()
+    {
+        openTopLevel(dataButton, () -> showPage("/fxml/data_tools.fxml"));
     }
 
     @FXML

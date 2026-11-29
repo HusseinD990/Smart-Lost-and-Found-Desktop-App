@@ -1,5 +1,7 @@
 package com.lostandfound;
 
+import com.lostandfound.tasks.BackgroundExecutor;
+import com.lostandfound.tasks.ThumbnailLoader;
 import com.lostandfound.view.SceneManager;
 import com.lostandfound.view.View;
 import javafx.application.Application;
@@ -22,6 +24,14 @@ public class Main extends Application {
         SceneManager.show(View.LOGIN);
 
         stage.show();
+    }
+
+    /** Called by JavaFX when the window closes: stop the background threads. */
+    @Override
+    public void stop()
+    {
+        BackgroundExecutor.shutdown();
+        ThumbnailLoader.shutdown();
     }
 
     public static void main(String[] args)

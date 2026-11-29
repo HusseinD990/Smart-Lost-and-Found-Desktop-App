@@ -535,3 +535,65 @@
 .table-row-cell:empty .table-cell {
     -fx-border-color: transparent;
 }
+
+/* ---------- Background tasks: scanning animation and progress bars ---------- */
+
+.scan-track {
+    -fx-fill: #f0fdfa;
+    -fx-stroke: #e2e8f0;
+    -fx-stroke-width: 6;
+}
+
+.scan-pulse {
+    -fx-fill: transparent;
+    -fx-stroke: -primary;
+    -fx-stroke-width: 2;
+}
+
+.scan-sweep {
+    -fx-fill: linear-gradient(to right, rgba(15, 118, 110, 0.05), rgba(15, 118, 110, 0.45));
+}
+
+.scan-progress {
+    -fx-fill: transparent;
+    -fx-stroke: -primary;
+    -fx-stroke-width: 6;
+    -fx-stroke-line-cap: round;
+}
+
+.scan-center {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -primary;
+}
+
+.scanning-indicator.scan-success .scan-center   { -fx-text-fill: #16a34a; -fx-font-size: 26px; }
+.scanning-indicator.scan-success .scan-progress { -fx-stroke: #16a34a; }
+.scanning-indicator.scan-failed .scan-center    { -fx-text-fill: -danger; -fx-font-size: 26px; }
+.scanning-indicator.scan-failed .scan-progress  { -fx-stroke: -danger; }
+.scanning-indicator.scan-cancelled .scan-center { -fx-text-fill: #64748b; -fx-font-size: 26px; }
+
+.animated-progress .bar {
+    -fx-background-color: -primary;
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+}
+
+.animated-progress .track {
+    -fx-background-color: #e2e8f0;
+    -fx-background-radius: 999;
+}
+
+.animated-progress.progress-success .bar   { -fx-background-color: #16a34a; }
+.animated-progress.progress-failed .bar    { -fx-background-color: -danger; }
+.animated-progress.progress-cancelled .bar { -fx-background-color: #94a3b8; }
+
+.error-list {
+    -fx-border-color: #fecaca;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.error-list .list-cell:empty {
+    -fx-background-color: transparent;
+}
