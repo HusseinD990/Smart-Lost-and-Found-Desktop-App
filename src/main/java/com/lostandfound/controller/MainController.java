@@ -5,16 +5,20 @@ import com.lostandfound.util.Session;
 import com.lostandfound.view.SceneManager;
 import com.lostandfound.view.View;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 
 import com.lostandfound.model.ItemReport;
 import com.lostandfound.model.ReportType;
+import com.lostandfound.service.NotificationService;
 import com.lostandfound.util.FxUtil;
+import javafx.animation.Animation;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.scene.control.ContentDisplay;
+import javafx.util.Duration;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -45,6 +49,10 @@ public class MainController {
 
     private List<Button> navButtons;
 
+    private final NotificationService notificationService = new NotificationService();
+    private final Label unreadBadge = new Label();
+    private Timeline unreadPolling;
+
     // Simple back-navigation: each entry re-opens a page
     private final Deque<Runnable> history = new ArrayDeque<>();
     private Runnable currentPage;
@@ -70,7 +78,38 @@ public class MainController {
         navButtons = List.of(dashboardButton, reportLostButton, reportFoundButton,
                 browseButton, claimsButton, notificationsButton, reviewClaimsButton);
 
+        // Unread badge on the Notifications button, refreshed regularly
+        unreadBadge.getStyleClass().add("nav-badge");
+        unreadBadge.setVisible(false);
+        notificationsButton.setGraphic(unreadBadge);
+        notificationsButton.setContentDisplay(ContentDisplay.RIGHT);
+        notificationsButton.setGraphicTextGap(10);
+        unreadPolling = new Timeline(new KeyFrame(Duration.seconds(30), e -> refreshUnreadCount()));
+        unreadPolling.setCycleCount(Animation.INDEFINITE);
+        unreadPolling.play();
+        refreshUnreadCount();
+
         showDashboard();
+    }
+
+    // ---- Unread notifications badge ---------------------------------------
+
+    /** Asks the database for the unread count (in the background) and updates the badge. */
+    public void refreshUnreadCount()
+    {
+        if (!Session.isLoggedIn())
+        {
+            return;
+        }
+        FxUtil.runInBackground(() -> notificationService.getUnreadCount(Session.getCurrentUser()),
+                this::setUnreadCount,
+                error -> { }); // a failed refresh just keeps the old number
+    }
+
+    public void setUnreadCount(int count)
+    {
+        unreadBadge.setText(count > 99 ? "99+" : String.valueOf(count));
+        unreadBadge.setVisible(count > 0);
     }
 
     // ---- Sidebar buttons -------------------------------------------------
@@ -102,24 +141,43 @@ public class MainController {
     @FXML
     public void showClaims()
     {
-        openTopLevel(claimsButton, () -> showPlaceholder("My Claims"));
+        openTopLevel(claimsButton, () -> showPage("/fxml/my_claims.fxml"));
+    }
+
+    /** My Claims with one claim selected. */
+    public void showClaims(int claimId)
+    {
+        openTopLevel(claimsButton, () -> {
+            MyClaimsController page = showPage("/fxml/my_claims.fxml");
+            page.select(claimId);
+        });
     }
 
     @FXML
     public void showNotifications()
     {
-        openTopLevel(notificationsButton, () -> showPlaceholder("Notifications"));
+        openTopLevel(notificationsButton, () -> showPage("/fxml/notifications.fxml"));
     }
 
     @FXML
     public void showReviewClaims()
     {
-        openTopLevel(reviewClaimsButton, () -> showPlaceholder("Review Claims"));
+        openTopLevel(reviewClaimsButton, () -> showPage("/fxml/review_claims.fxml"));
+    }
+
+    /** Review Claims with one claim selected (admins only). */
+    public void showReviewClaims(int claimId)
+    {
+        openTopLevel(reviewClaimsButton, () -> {
+            ReviewClaimsController page = showPage("/fxml/review_claims.fxml");
+            page.select(claimId);
+        });
     }
 
     @FXML
     private void onLogout()
     {
+        unreadPolling.stop();
         Session.logout();
         instance = null;
         SceneManager.show(View.LOGIN);
@@ -235,20 +293,5 @@ public class MainController {
         {
             active.getStyleClass().add("active");
         }
-    }
-
-    /** Temporary page for screens that are not built yet. */
-    private void showPlaceholder(String title)
-    {
-        Label heading = new Label(title);
-        heading.getStyleClass().add("page-title");
-
-        Label note = new Label("This screen is coming next.");
-        note.getStyleClass().add("muted");
-
-        VBox box = new VBox(8, heading, note);
-        box.setAlignment(Pos.TOP_LEFT);
-        box.getStyleClass().add("page");
-        setContent(box);
     }
 }

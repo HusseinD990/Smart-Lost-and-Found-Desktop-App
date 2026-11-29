@@ -1,13 +1,19 @@
 package com.lostandfound.controller;
 
+import com.lostandfound.model.Claim;
 import com.lostandfound.model.ItemReport;
 import com.lostandfound.model.ReportStatus;
+import com.lostandfound.model.ReportType;
 import com.lostandfound.model.User;
+import com.lostandfound.service.ClaimService;
 import com.lostandfound.service.ItemReportService;
+import com.lostandfound.service.UserService;
 import com.lostandfound.util.FxUtil;
 import com.lostandfound.util.ImagePreview;
 import com.lostandfound.util.Session;
 import com.lostandfound.view.components.Badges;
+import com.lostandfound.view.components.ClaimDialog;
+import javafx.geometry.Pos;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -18,11 +24,16 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 /**
  * Full view of one report. Owners and admins can edit, delete and change the status.
@@ -46,6 +57,8 @@ public class ReportDetailController {
     @FXML private VBox extraSections;
 
     private final ItemReportService reportService = new ItemReportService();
+    private final ClaimService claimService = new ClaimService();
+    private final UserService userService = new UserService();
 
     private ItemReport report;
 
@@ -105,11 +118,121 @@ public class ReportDetailController {
         addFeatureSections(r, isOwner);
     }
 
-    /** Hook for later features (claims, matching) to add their buttons and sections. */
-    protected void addFeatureSections(ItemReport r, boolean isOwner)
+    /** Buttons and sections that depend on who is looking at which kind of report. */
+    private void addFeatureSections(ItemReport r, boolean isOwner)
     {
-        // nothing yet
+        User me = Session.getCurrentUser();
+        boolean found = r.getReportType() == ReportType.FOUND;
+
+        // Someone else's open found item: offer to claim it
+        if (found && r.isOpen() && !isOwner)
+        {
+            Button claim = new Button("This is mine, claim it");
+            claim.getStyleClass().add("primary-button");
+            claim.setOnAction(e -> onClaim());
+            Label note = new Label("You'll be asked to prove ownership. An administrator reviews every claim.");
+            note.getStyleClass().add("hint");
+            otherActions.getChildren().addAll(claim, note);
+        }
+
+        // The finder and admins see the claims made on a found item
+        if (found && (isOwner || me.isAdmin()))
+        {
+            extraSections.getChildren().add(buildClaimsSection(r, me));
+        }
     }
+
+    // ---- Claims ----------------------------------------------------------
+
+    private void onClaim()
+    {
+        Optional<String> explanation = new ClaimDialog(report).ask();
+        if (explanation.isEmpty())
+        {
+            return;
+        }
+        spinner.setVisible(true);
+        FxUtil.runInBackground(
+                () -> claimService.submitClaim(Session.getCurrentUser(), report.getReportId(), explanation.get()),
+                claim -> {
+                    spinner.setVisible(false);
+                    FxUtil.showInfo("Your claim was submitted. You can follow it under \"My Claims\".");
+                    MainController.get().refreshUnreadCount();
+                },
+                error -> {
+                    spinner.setVisible(false);
+                    FxUtil.showError(error);
+                });
+    }
+
+    private VBox buildClaimsSection(ItemReport r, User me)
+    {
+        Label heading = new Label("Claims on this item");
+        heading.getStyleClass().add("section-title");
+        VBox list = new VBox(8);
+        Label loading = new Label("Loading claims...");
+        loading.getStyleClass().add("muted");
+        list.getChildren().add(loading);
+
+        VBox section = new VBox(12, heading, list);
+        section.getStyleClass().add("card");
+
+        FxUtil.runInBackground(() -> {
+            List<Claim> claims = claimService.getClaimsOnReport(me, r.getReportId());
+            // Admins see who claimed; the finder only sees that there are claims
+            Map<Integer, String> names = new HashMap<>();
+            if (me.isAdmin())
+            {
+                for (Claim c : claims)
+                {
+                    names.computeIfAbsent(c.getClaimantId(), id -> userService.getUser(me, id).getFullName());
+                }
+            }
+            return new ClaimsData(claims, names);
+        }, data -> {
+            list.getChildren().clear();
+            if (data.claims().isEmpty())
+            {
+                Label none = new Label("No one has claimed this item yet.");
+                none.getStyleClass().add("muted");
+                list.getChildren().add(none);
+            }
+            for (Claim c : data.claims())
+            {
+                list.getChildren().add(claimRow(c, data.names().get(c.getClaimantId()), me.isAdmin()));
+            }
+        }, error -> {
+            list.getChildren().clear();
+            Label failed = new Label(FxUtil.friendlyMessage(error));
+            failed.getStyleClass().add("muted");
+            list.getChildren().add(failed);
+        });
+        return section;
+    }
+
+    private HBox claimRow(Claim c, String claimantName, boolean admin)
+    {
+        Label who = new Label(claimantName != null ? claimantName : "Claim #" + c.getClaimId());
+        who.getStyleClass().add("field-label");
+        Label when = new Label("submitted " + format(c.getCreatedAt()));
+        when.getStyleClass().add("hint");
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox row = new HBox(10, who, when, spacer, Badges.forClaim(c.getStatus()));
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getStyleClass().add("list-row");
+        if (admin)
+        {
+            Button review = new Button("Review");
+            review.getStyleClass().add("secondary-button");
+            review.setOnAction(e -> MainController.get().showReviewClaims(c.getClaimId()));
+            row.getChildren().add(review);
+        }
+        return row;
+    }
+
+    private record ClaimsData(List<Claim> claims, Map<Integer, String> names) {}
 
     private void fillDetails(ItemReport r)
     {
@@ -214,21 +337,6 @@ public class ReportDetailController {
     }
 
     // ---- Helpers ---------------------------------------------------------
-
-    protected ItemReport getReport()
-    {
-        return report;
-    }
-
-    protected HBox getOtherActions()
-    {
-        return otherActions;
-    }
-
-    protected VBox getExtraSections()
-    {
-        return extraSections;
-    }
 
     private static String format(java.time.LocalDateTime time)
     {
