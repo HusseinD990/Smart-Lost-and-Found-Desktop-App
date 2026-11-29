@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lostandfound.controller.MatchesController"
+      styleClass="page" spacing="16">
+
+    <VBox spacing="4">
+        <Label text="Find Matches" styleClass="page-title"/>
+        <Label text="Pick one of your lost items: the engine compares it with every open found report and ranks the most likely ones." styleClass="muted" wrapText="true"/>
+    </VBox>
+
+    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <Label text="Lost item" styleClass="field-label" minWidth="-Infinity"/>
+        <ComboBox fx:id="lostBox" promptText="Choose one of your open lost reports" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button fx:id="scanButton" text="Scan for matches" onAction="#onScan" styleClass="primary-button" minWidth="-Infinity"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#onCancel" styleClass="danger-button" minWidth="-Infinity"/>
+    </HBox>
+
+    <VBox fx:id="scanArea" alignment="CENTER"/>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <VBox spacing="8" prefWidth="420" minWidth="360">
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="resultsLabel" styleClass="field-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <ListView fx:id="resultsList" styleClass="match-list" VBox.vgrow="ALWAYS">
+                <placeholder>
+                    <Label fx:id="placeholderLabel" text="Choose a lost item and press &quot;Scan for matches&quot;." styleClass="empty-state" wrapText="true"/>
+                </placeholder>
+            </ListView>
+        </VBox>
+
+        <StackPane HBox.hgrow="ALWAYS">
+            <Label fx:id="selectHint" text="Select a candidate to see why it matches." styleClass="empty-state"/>
+            <ScrollPane fx:id="detailPane" fitToWidth="true" styleClass="page-scroll">
+                <VBox styleClass="card" spacing="14">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label fx:id="candidateTitle" styleClass="section-title" wrapText="true"/>
+                            <Label fx:id="candidateMeta" styleClass="hint" wrapText="true"/>
+                        </VBox>
+                    </HBox>
+                    <VBox fx:id="explanationBox"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Button text="View report" onAction="#onViewReport" styleClass="secondary-button"/>
+                        <Button fx:id="claimButton" text="This is mine, claim it" onAction="#onClaim" styleClass="primary-button"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Not a match" onAction="#onDismiss" styleClass="danger-button"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </StackPane>
+    </HBox>
+</VBox>

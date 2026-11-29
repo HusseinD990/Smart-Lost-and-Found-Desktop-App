@@ -12,6 +12,7 @@ import javafx.scene.layout.StackPane;
 
 import com.lostandfound.model.ItemReport;
 import com.lostandfound.model.ReportType;
+import com.lostandfound.matching.MatchingService;
 import com.lostandfound.service.NotificationService;
 import com.lostandfound.util.FxUtil;
 import javafx.animation.Animation;
@@ -43,6 +44,7 @@ public class MainController {
     @FXML private Button reportLostButton;
     @FXML private Button reportFoundButton;
     @FXML private Button browseButton;
+    @FXML private Button matchesButton;
     @FXML private Button claimsButton;
     @FXML private Button notificationsButton;
     @FXML private Button reviewClaimsButton;
@@ -51,6 +53,7 @@ public class MainController {
     private List<Button> navButtons;
 
     private final NotificationService notificationService = new NotificationService();
+    private final MatchingService matchingService = new MatchingService();
     private final Label unreadBadge = new Label();
     private Timeline unreadPolling;
 
@@ -77,7 +80,7 @@ public class MainController {
         reviewClaimsButton.setManaged(user.isAdmin());
 
         navButtons = List.of(dashboardButton, reportLostButton, reportFoundButton,
-                browseButton, claimsButton, notificationsButton, dataButton, reviewClaimsButton);
+                browseButton, matchesButton, claimsButton, notificationsButton, dataButton, reviewClaimsButton);
 
         // Unread badge on the Notifications button, refreshed regularly
         unreadBadge.getStyleClass().add("nav-badge");
@@ -137,6 +140,21 @@ public class MainController {
     public void showBrowse()
     {
         openTopLevel(browseButton, () -> showPage("/fxml/browse.fxml"));
+    }
+
+    @FXML
+    public void showMatches()
+    {
+        openTopLevel(matchesButton, () -> showPage("/fxml/matches.fxml"));
+    }
+
+    /** Find Matches for one lost report, scanning immediately. */
+    public void showMatches(int lostReportId)
+    {
+        openTopLevel(matchesButton, () -> {
+            MatchesController page = showPage("/fxml/matches.fxml");
+            page.scanFor(lostReportId);
+        });
     }
 
     @FXML
@@ -221,6 +239,11 @@ public class MainController {
     /** Called by the report form after a successful save. */
     public void onReportSaved(ItemReport report, boolean created)
     {
+        // A new or changed found item may be someone's lost item: tell likely owners (in the background)
+        if (report.getReportType() == ReportType.FOUND)
+        {
+            FxUtil.runInBackground(() -> matchingService.notifyPossibleOwners(report), count -> { }, error -> { });
+        }
         if (created)
         {
             FxUtil.showInfo("Your report was submitted.");

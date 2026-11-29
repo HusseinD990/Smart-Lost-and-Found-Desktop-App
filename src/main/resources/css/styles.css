@@ -597,3 +597,124 @@
 .error-list .list-cell:empty {
     -fx-background-color: transparent;
 }
+
+/* ---------- Matching results and explanation panel ---------- */
+
+.match-list {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -border;
+    -fx-border-radius: 12;
+    -fx-padding: 4;
+}
+
+.match-list .list-cell {
+    -fx-background-color: -surface;
+    -fx-padding: 10 12;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+}
+
+.match-list .list-cell:selected {
+    -fx-background-color: -primary-light;
+}
+
+.match-list .list-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.match-thumb {
+    -fx-background-color: #e2e8f0;
+    -fx-background-radius: 8;
+}
+
+.score-bar {
+    -fx-pref-height: 8;
+}
+
+.score-bar .track {
+    -fx-background-color: #e2e8f0;
+    -fx-background-radius: 999;
+}
+
+.score-bar .bar {
+    -fx-background-radius: 999;
+    -fx-background-insets: 0;
+    -fx-padding: 0.2em;
+}
+
+.score-high .bar   { -fx-background-color: #16a34a; }
+.score-medium .bar { -fx-background-color: #f59e0b; }
+.score-low .bar    { -fx-background-color: #94a3b8; }
+
+.score-percent { -fx-font-weight: bold; }
+.score-text-high   { -fx-text-fill: #15803d; }
+.score-text-medium { -fx-text-fill: #b45309; }
+.score-text-low    { -fx-text-fill: #64748b; }
+
+.ring-track {
+    -fx-fill: transparent;
+    -fx-stroke: #e2e8f0;
+    -fx-stroke-width: 9;
+}
+
+.ring-value {
+    -fx-fill: transparent;
+    -fx-stroke-width: 9;
+    -fx-stroke-line-cap: round;
+    -fx-stroke: #94a3b8;
+}
+
+.ring-score {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.confidence-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.explanation-panel.confidence-high .ring-value     { -fx-stroke: #16a34a; }
+.explanation-panel.confidence-high .confidence-label { -fx-text-fill: #15803d; }
+.explanation-panel.confidence-medium .ring-value   { -fx-stroke: #f59e0b; }
+.explanation-panel.confidence-medium .confidence-label { -fx-text-fill: #b45309; }
+.explanation-panel.confidence-low .confidence-label { -fx-text-fill: #64748b; }
+
+.criterion-name {
+    -fx-font-weight: bold;
+}
+
+.criterion-bar {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 999;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+    -fx-max-height: 8;
+}
+
+.criterion-fill {
+    -fx-background-radius: 999;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+    -fx-max-height: 8;
+}
+
+.criterion-fill.effect-positive { -fx-background-color: #16a34a; }
+.criterion-fill.effect-partial  { -fx-background-color: #f59e0b; }
+.criterion-fill.effect-negative { -fx-background-color: #ef4444; }
+
+.criterion-value.effect-positive { -fx-text-fill: #15803d; }
+.criterion-value.effect-partial  { -fx-text-fill: #b45309; }
+.criterion-value.effect-negative { -fx-text-fill: #b91c1c; }
+.criterion-value.effect-missing  { -fx-text-fill: #94a3b8; -fx-font-style: italic; }
+
+.summary-line {
+    -fx-padding: 8 10;
+    -fx-background-radius: 8;
+}
+
+.summary-positive { -fx-background-color: #f0fdf4; -fx-text-fill: #15803d; }
+.summary-partial  { -fx-background-color: #fffbeb; -fx-text-fill: #b45309; }
+.summary-negative { -fx-background-color: #fef2f2; -fx-text-fill: #b91c1c; }
+.summary-missing  { -fx-background-color: #f8fafc; -fx-text-fill: #64748b; }

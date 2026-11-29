@@ -50,7 +50,8 @@ public class MatchingTask extends Task<List<MatchResult>> {
             }
         });
 
-        updateMessage(results.isEmpty() ? "No likely matches" : results.size() + " possible matches");
+        updateMessage(results.isEmpty() ? "No likely matches"
+                : results.size() == 1 ? "1 possible match" : results.size() + " possible matches");
         return results;
     }
 }

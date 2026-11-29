@@ -135,6 +135,17 @@ public class ReportDetailController {
             otherActions.getChildren().addAll(claim, note);
         }
 
+        // My own open lost item: search the found reports for it
+        if (!found && isOwner && r.isOpen())
+        {
+            Button matches = new Button("Find matches");
+            matches.getStyleClass().add("primary-button");
+            matches.setOnAction(e -> MainController.get().showMatches(r.getReportId()));
+            Label note = new Label("Compares this report with every open found report.");
+            note.getStyleClass().add("hint");
+            otherActions.getChildren().addAll(matches, note);
+        }
+
         // The finder and admins see the claims made on a found item
         if (found && (isOwner || me.isAdmin()))
         {

@@ -85,7 +85,8 @@ public class ColorCriterion implements MatchingStrategy {
         String pair = "\"" + lost.getColor().trim() + "\" vs \"" + found.getColor().trim() + "\"";
         if (score >= 1.0)
         {
-            return "Same color: " + lost.getColor().trim();
+            boolean sameWords = lost.getColor().trim().equalsIgnoreCase(found.getColor().trim());
+            return sameWords ? "Same color: " + lost.getColor().trim() : "Same color: " + pair;
         }
         if (score >= 0.9)
         {
