@@ -1,0 +1,189 @@
+/* ===== Smart Lost & Found theme =====
+   Colors are defined once on .root so every screen stays consistent. */
+
+.root {
+    -primary: #0f766e;
+    -primary-dark: #115e59;
+    -primary-light: #ccfbf1;
+    -sidebar-bg: #0f172a;
+    -bg: #f1f5f9;
+    -surface: #ffffff;
+    -text: #0f172a;
+    -text-muted: #64748b;
+    -border: #e2e8f0;
+    -danger: #dc2626;
+
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-text-fill: -text;
+}
+
+/* ---------- Common ---------- */
+
+.muted {
+    -fx-text-fill: -text-muted;
+}
+
+.field-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #334155;
+}
+
+.text-field, .password-field, .combo-box, .date-picker, .text-area {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -border;
+    -fx-border-radius: 8;
+    -fx-padding: 9 12;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: -primary;
+}
+
+.primary-button {
+    -fx-background-color: -primary;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: -primary-dark;
+}
+
+.primary-button:disabled {
+    -fx-opacity: 0.6;
+}
+
+.hyperlink {
+    -fx-text-fill: -primary;
+    -fx-border-color: transparent;
+}
+
+.error-label {
+    -fx-text-fill: -danger;
+    -fx-background-color: #fef2f2;
+    -fx-background-radius: 6;
+    -fx-padding: 8 10;
+    -fx-max-width: infinity;
+}
+
+.progress-indicator {
+    -fx-progress-color: -primary;
+}
+
+/* ---------- Login / Register ---------- */
+
+.auth-background {
+    -fx-background-color: linear-gradient(to bottom right, #0f766e, #0f172a);
+}
+
+.auth-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 24, 0, 0, 8);
+}
+
+.brand {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text;
+}
+
+/* ---------- Main layout ---------- */
+
+.app-root {
+    -fx-background-color: -bg;
+}
+
+.sidebar {
+    -fx-background-color: -sidebar-bg;
+}
+
+.sidebar-brand {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 8 10 8;
+}
+
+.sidebar-user {
+    -fx-padding: 0 8 6 8;
+}
+
+.sidebar-user-name {
+    -fx-text-fill: #e2e8f0;
+    -fx-font-weight: bold;
+}
+
+.sidebar-user-role {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 12px;
+}
+
+.sidebar-separator .line {
+    -fx-border-color: #1e293b;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-alignment: center-left;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: white;
+}
+
+.nav-button.active {
+    -fx-background-color: -primary;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.logout-button {
+    -fx-text-fill: #fca5a5;
+}
+
+.content-area {
+    -fx-background-color: -bg;
+}
+
+/* ---------- Pages ---------- */
+
+.page {
+    -fx-padding: 32;
+}
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.stat-card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -border;
+    -fx-border-radius: 12;
+    -fx-padding: 18;
+    -fx-spacing: 6;
+}
+
+.stat-label {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 13px;
+}
+
+.stat-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -primary;
+}
