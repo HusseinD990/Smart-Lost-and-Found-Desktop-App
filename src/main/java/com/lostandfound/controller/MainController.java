@@ -121,7 +121,7 @@ public class MainController {
     @FXML
     public void showDashboard()
     {
-        openTopLevel(dashboardButton, () -> showPage("/fxml/home.fxml"));
+        openTopLevel(dashboardButton, () -> showPage("/fxml/dashboard.fxml"));
     }
 
     @FXML

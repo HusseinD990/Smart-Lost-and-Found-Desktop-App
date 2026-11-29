@@ -718,3 +718,61 @@
 .summary-partial  { -fx-background-color: #fffbeb; -fx-text-fill: #b45309; }
 .summary-negative { -fx-background-color: #fef2f2; -fx-text-fill: #b91c1c; }
 .summary-missing  { -fx-background-color: #f8fafc; -fx-text-fill: #64748b; }
+
+/* ---------- Dashboard charts ---------- */
+
+.thin-progress {
+    -fx-pref-height: 6;
+}
+
+.chart {
+    -fx-padding: 4 0 0 0;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.chart-horizontal-grid-lines {
+    -fx-stroke: #f1f5f9;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.axis {
+    -fx-tick-label-fill: -text-muted;
+}
+
+/* Line chart: Lost = red, Found = green (same colors as the badges) */
+.default-color0.chart-series-line   { -fx-stroke: #ef4444; -fx-stroke-width: 2.5; }
+.default-color0.chart-line-symbol   { -fx-background-color: #ef4444, white; }
+.default-color1.chart-series-line   { -fx-stroke: #16a34a; -fx-stroke-width: 2.5; }
+.default-color1.chart-line-symbol   { -fx-background-color: #16a34a, white; }
+
+/* Pie chart slices */
+.default-color0.chart-pie { -fx-pie-color: #0f766e; }
+.default-color1.chart-pie { -fx-pie-color: #f59e0b; }
+.default-color2.chart-pie { -fx-pie-color: #6366f1; }
+.default-color3.chart-pie { -fx-pie-color: #ef4444; }
+.default-color4.chart-pie { -fx-pie-color: #0ea5e9; }
+.default-color5.chart-pie { -fx-pie-color: #a855f7; }
+.default-color6.chart-pie { -fx-pie-color: #84cc16; }
+.default-color7.chart-pie { -fx-pie-color: #64748b; }
+
+/* Bar chart: one color per claim status */
+.chart-bar { -fx-background-radius: 6 6 0 0; }
+.bar-pending.chart-bar      { -fx-bar-fill: #f59e0b; }
+.bar-under-review.chart-bar { -fx-bar-fill: #3b82f6; }
+.bar-approved.chart-bar     { -fx-bar-fill: #16a34a; }
+.bar-rejected.chart-bar     { -fx-bar-fill: #ef4444; }
+.bar-returned.chart-bar     { -fx-bar-fill: #0f766e; }
+
+.chart-vertical-zero-line {
+    -fx-stroke: transparent;
+}

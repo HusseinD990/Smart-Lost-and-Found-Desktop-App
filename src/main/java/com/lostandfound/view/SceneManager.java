@@ -56,7 +56,7 @@ public final class SceneManager {
     }
 
     /**
-     * Loads an FXML file from resources (for example "/fxml/home.fxml") and returns
+     * Loads an FXML file from resources (for example "/fxml/dashboard.fxml") and returns
      * both the UI and its controller, so the caller can pass data to the controller.
      */
     public static <C> Loaded<C> load(String path)

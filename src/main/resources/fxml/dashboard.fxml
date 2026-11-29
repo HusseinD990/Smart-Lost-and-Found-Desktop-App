@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lostandfound.controller.DashboardController"
+            fitToWidth="true" styleClass="page-scroll">
+
+    <VBox styleClass="page" spacing="20">
+
+        <VBox spacing="4">
+            <Label fx:id="welcomeLabel" styleClass="page-title"/>
+            <Label fx:id="scopeLabel" styleClass="muted"/>
+        </VBox>
+
+        <!-- Administrator filters -->
+        <HBox fx:id="filterBar" styleClass="card" spacing="10" alignment="CENTER_LEFT">
+            <Label text="From" styleClass="hint" minWidth="-Infinity"/>
+            <DatePicker fx:id="fromDate" prefWidth="150" minWidth="150" promptText="Any date"/>
+            <Label text="To" styleClass="hint" minWidth="-Infinity"/>
+            <DatePicker fx:id="toDate" prefWidth="150" minWidth="150" promptText="Any date"/>
+            <ComboBox fx:id="categoryBox" prefWidth="200"/>
+            <ComboBox fx:id="statusBox" prefWidth="160" minWidth="140"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Reset" onAction="#onResetFilters" styleClass="link-button" minWidth="-Infinity"/>
+            <Button fx:id="applyButton" text="Apply" onAction="#onApplyFilters" styleClass="primary-button" minWidth="-Infinity"/>
+        </HBox>
+
+        <VBox fx:id="progressBox"/>
+
+        <!-- Key numbers -->
+        <HBox spacing="16">
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <Label text="Lost reports" styleClass="stat-label"/>
+                <Label fx:id="lostValue" text="—" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <Label text="Found reports" styleClass="stat-label"/>
+                <Label fx:id="foundValue" text="—" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <Label text="Open claims" styleClass="stat-label"/>
+                <Label fx:id="claimsValue" text="—" styleClass="stat-value"/>
+            </VBox>
+            <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <Label text="Items returned" styleClass="stat-label"/>
+                <Label fx:id="returnedValue" text="—" styleClass="stat-value"/>
+            </VBox>
+        </HBox>
+
+        <!-- Charts row 1: over time + custom gauges -->
+        <HBox spacing="20">
+            <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+                <Label text="Reports created over time" styleClass="section-title"/>
+                <LineChart fx:id="overTimeChart" prefHeight="260" createSymbols="true" legendSide="TOP">
+                    <xAxis><NumberAxis fx:id="overTimeX" minorTickVisible="false" forceZeroInRange="false"/></xAxis>
+                    <yAxis><NumberAxis fx:id="overTimeY" minorTickVisible="false" forceZeroInRange="true"/></yAxis>
+                </LineChart>
+            </VBox>
+            <VBox fx:id="gaugeBox" styleClass="card" spacing="14" alignment="TOP_CENTER" minWidth="280" prefWidth="280"/>
+        </HBox>
+
+        <!-- Charts row 2: categories + claims -->
+        <HBox spacing="20">
+            <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="400">
+                <Label text="Reports by category" styleClass="section-title"/>
+                <PieChart fx:id="categoryChart" prefHeight="280" legendVisible="true" legendSide="BOTTOM" labelsVisible="false"/>
+                <Label fx:id="categoryEmpty" text="No reports yet." styleClass="muted"/>
+            </VBox>
+            <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS" prefWidth="400">
+                <Label text="Claims by status" styleClass="section-title"/>
+                <BarChart fx:id="claimsChart" prefHeight="260" legendVisible="false" categoryGap="24">
+                    <xAxis><CategoryAxis/></xAxis>
+                    <yAxis><NumberAxis minorTickVisible="false"/></yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <!-- Activity and quick actions -->
+        <HBox spacing="20">
+            <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+                <Label text="Recent activity" styleClass="section-title"/>
+                <VBox fx:id="activityBox"/>
+            </VBox>
+
+            <VBox styleClass="card" spacing="10" prefWidth="280" minWidth="260">
+                <Label text="Quick actions" styleClass="section-title"/>
+                <Button text="Report a lost item" onAction="#onReportLost" styleClass="primary-button" maxWidth="Infinity"/>
+                <Button text="Report a found item" onAction="#onReportFound" styleClass="secondary-button" maxWidth="Infinity"/>
+                <Button text="My reports" onAction="#onMyReports" styleClass="secondary-button" maxWidth="Infinity"/>
+                <Button text="Find matches" onAction="#onFindMatches" styleClass="secondary-button" maxWidth="Infinity"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>
