@@ -5,6 +5,8 @@ import com.lostandfound.service.ServiceException;
 import javafx.concurrent.Task;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.control.TextInputControl;
 
 import java.util.Optional;
 import java.util.concurrent.Callable;
@@ -118,6 +120,13 @@ public final class FxUtil {
     public static String clean(String text)
     {
         return isBlank(text) ? null : text.trim();
+    }
+
+    /** Stops the user from typing more characters than the database column can hold. */
+    public static void limitLength(TextInputControl field, int maxLength)
+    {
+        field.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().length() <= maxLength ? change : null));
     }
 
     /** "UNDER_REVIEW" -> "Under review" */

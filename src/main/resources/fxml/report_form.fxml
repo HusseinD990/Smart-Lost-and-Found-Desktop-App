@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lostandfound.controller.ReportFormController"
+            fitToWidth="true" styleClass="page-scroll">
+
+    <VBox styleClass="page" spacing="20">
+
+        <VBox spacing="4">
+            <Label fx:id="titleLabel" styleClass="page-title"/>
+            <Label fx:id="subtitleLabel" styleClass="muted" wrapText="true"/>
+        </VBox>
+
+        <HBox spacing="20">
+
+            <!-- Left: the item details -->
+            <VBox styleClass="card" spacing="14" HBox.hgrow="ALWAYS">
+                <Label text="Item details" styleClass="section-title"/>
+
+                <GridPane hgap="14" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox spacing="6" GridPane.columnSpan="2">
+                        <Label text="Item title *" styleClass="field-label"/>
+                        <TextField fx:id="itemTitleField" promptText="e.g. Black Samsung phone"/>
+                    </VBox>
+
+                    <VBox spacing="6" GridPane.rowIndex="1">
+                        <Label text="Category *" styleClass="field-label"/>
+                        <ComboBox fx:id="categoryBox" promptText="Choose a category" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                        <Label fx:id="dateLabel" text="Date *" styleClass="field-label"/>
+                        <DatePicker fx:id="datePicker" maxWidth="Infinity"/>
+                    </VBox>
+
+                    <VBox spacing="6" GridPane.rowIndex="2">
+                        <Label text="Color" styleClass="field-label"/>
+                        <TextField fx:id="colorField" promptText="e.g. Black"/>
+                    </VBox>
+                    <VBox spacing="6" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                        <Label text="Brand" styleClass="field-label"/>
+                        <TextField fx:id="brandField" promptText="e.g. Samsung"/>
+                    </VBox>
+
+                    <VBox spacing="6" GridPane.rowIndex="3" GridPane.columnSpan="2">
+                        <Label text="Approximate location" styleClass="field-label"/>
+                        <TextField fx:id="locationField" promptText="e.g. Library, 2nd floor"/>
+                    </VBox>
+
+                    <VBox spacing="6" GridPane.rowIndex="4" GridPane.columnSpan="2">
+                        <Label text="Description" styleClass="field-label"/>
+                        <TextArea fx:id="descriptionArea" prefRowCount="3" wrapText="true"
+                                  promptText="Describe the item: size, material, what was inside..."/>
+                    </VBox>
+
+                    <VBox spacing="6" GridPane.rowIndex="5" GridPane.columnSpan="2">
+                        <Label text="Distinguishing features" styleClass="field-label"/>
+                        <TextArea fx:id="featuresArea" prefRowCount="2" wrapText="true"
+                                  promptText="Stickers, scratches, engravings, phone case..."/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- Right: the photo -->
+            <VBox styleClass="card" spacing="12" prefWidth="300" minWidth="280">
+                <Label text="Photo" styleClass="section-title"/>
+                <StackPane styleClass="image-box" prefHeight="220" minHeight="220">
+                    <Label fx:id="noImageLabel" text="No photo selected" styleClass="muted"/>
+                    <ImageView fx:id="imagePreview" fitWidth="250" fitHeight="210" preserveRatio="true" smooth="true"/>
+                </StackPane>
+                <HBox spacing="8">
+                    <Button text="Choose photo..." onAction="#onChooseImage" styleClass="secondary-button"/>
+                    <Button fx:id="removeImageButton" text="Remove" onAction="#onRemoveImage" styleClass="link-button"/>
+                </HBox>
+                <Label text="PNG, JPG or GIF, up to 5 MB." styleClass="hint" wrapText="true"/>
+            </VBox>
+        </HBox>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Region HBox.hgrow="ALWAYS"/>
+            <ProgressIndicator fx:id="spinner" prefWidth="26" prefHeight="26"/>
+            <Button text="Cancel" onAction="#onCancel" styleClass="secondary-button"/>
+            <Button fx:id="saveButton" onAction="#onSave" styleClass="primary-button"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

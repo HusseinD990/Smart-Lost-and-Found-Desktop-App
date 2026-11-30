@@ -30,12 +30,35 @@
     -fx-text-fill: #334155;
 }
 
-.text-field, .password-field, .combo-box, .date-picker, .text-area {
+.text-field, .password-field, .text-area {
     -fx-background-color: -surface;
     -fx-background-radius: 8;
     -fx-border-color: -border;
     -fx-border-radius: 8;
     -fx-padding: 9 12;
+}
+
+.combo-box, .date-picker {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -border;
+    -fx-border-radius: 8;
+    -fx-padding: 0;
+    -fx-pref-height: 38px;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 0 8;
+}
+
+.date-picker .text-field {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-padding: 8 10;
+}
+
+.combo-box .arrow-button, .date-picker .arrow-button {
+    -fx-background-color: transparent;
 }
 
 .text-field:focused, .password-field:focused {
@@ -186,4 +209,86 @@
     -fx-font-size: 28px;
     -fx-font-weight: bold;
     -fx-text-fill: -primary;
+}
+
+/* ---------- Cards, sections, forms ---------- */
+
+.page-scroll, .page-scroll > .viewport {
+    -fx-background-color: -bg;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.card {
+    -fx-background-color: -surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -border;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.hint {
+    -fx-text-fill: -text-muted;
+    -fx-font-size: 12px;
+}
+
+.secondary-button {
+    -fx-background-color: -surface;
+    -fx-text-fill: -text;
+    -fx-border-color: -border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 9 16;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+}
+
+.danger-button {
+    -fx-background-color: -surface;
+    -fx-text-fill: -danger;
+    -fx-border-color: #fecaca;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 9 16;
+    -fx-cursor: hand;
+}
+
+.danger-button:hover {
+    -fx-background-color: #fef2f2;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -primary;
+    -fx-padding: 9 8;
+    -fx-cursor: hand;
+}
+
+.link-button:hover {
+    -fx-underline: true;
+}
+
+.image-box {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 10;
+    -fx-border-color: -border;
+    -fx-border-style: dashed;
+    -fx-border-radius: 10;
+}
+
+.text-area .content {
+    -fx-background-color: -surface;
+}
+
+.text-area {
+    -fx-padding: 2;
 }

@@ -12,6 +12,12 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+import com.lostandfound.model.ItemReport;
+import com.lostandfound.model.ReportType;
+import com.lostandfound.util.FxUtil;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
 
 /**
@@ -38,6 +44,10 @@ public class MainController {
     @FXML private Button reviewClaimsButton;
 
     private List<Button> navButtons;
+
+    // Simple back-navigation: each entry re-opens a page
+    private final Deque<Runnable> history = new ArrayDeque<>();
+    private Runnable currentPage;
 
     public static MainController get()
     {
@@ -68,50 +78,43 @@ public class MainController {
     @FXML
     public void showDashboard()
     {
-        setActive(dashboardButton);
-        showPage("/fxml/home.fxml");
+        openTopLevel(dashboardButton, () -> showPage("/fxml/home.fxml"));
     }
 
     @FXML
     public void showReportLost()
     {
-        setActive(reportLostButton);
-        showPlaceholder("Report a Lost Item");
+        openTopLevel(reportLostButton, () -> openReportForm(ReportType.LOST, null));
     }
 
     @FXML
     public void showReportFound()
     {
-        setActive(reportFoundButton);
-        showPlaceholder("Report a Found Item");
+        openTopLevel(reportFoundButton, () -> openReportForm(ReportType.FOUND, null));
     }
 
     @FXML
     public void showBrowse()
     {
-        setActive(browseButton);
-        showPlaceholder("Browse Reports");
+        openTopLevel(browseButton, () -> showPlaceholder("Browse Reports"));
     }
 
     @FXML
     public void showClaims()
     {
-        setActive(claimsButton);
-        showPlaceholder("My Claims");
+        openTopLevel(claimsButton, () -> showPlaceholder("My Claims"));
     }
 
     @FXML
     public void showNotifications()
     {
-        setActive(notificationsButton);
-        showPlaceholder("Notifications");
+        openTopLevel(notificationsButton, () -> showPlaceholder("Notifications"));
     }
 
     @FXML
     public void showReviewClaims()
     {
-        setActive(reviewClaimsButton);
-        showPlaceholder("Review Claims");
+        openTopLevel(reviewClaimsButton, () -> showPlaceholder("Review Claims"));
     }
 
     @FXML
@@ -122,7 +125,61 @@ public class MainController {
         SceneManager.show(View.LOGIN);
     }
 
+    // ---- Pages opened from other pages -----------------------------------
+
+    /** Opens the report form to edit an existing report. */
+    public void openEditReport(ItemReport report)
+    {
+        setActive(null);
+        navigate(() -> openReportForm(report.getReportType(), report));
+    }
+
+    /** Called by the report form after a successful save. */
+    public void onReportSaved(ItemReport report, boolean created)
+    {
+        FxUtil.showInfo(created ? "Your report was submitted." : "Your changes were saved.");
+        showDashboard();
+    }
+
+    /** Goes back to the previous page (the dashboard if there is none). */
+    public void goBack()
+    {
+        if (history.isEmpty())
+        {
+            showDashboard();
+            return;
+        }
+        currentPage = history.pop();
+        currentPage.run();
+    }
+
     // ---- Helpers ---------------------------------------------------------
+
+    private void openReportForm(ReportType type, ItemReport existing)
+    {
+        ReportFormController form = showPage("/fxml/report_form.fxml");
+        form.init(type, existing);
+    }
+
+    /** Sidebar pages start a fresh history. */
+    private void openTopLevel(Button navButton, Runnable open)
+    {
+        history.clear();
+        currentPage = null;
+        setActive(navButton);
+        navigate(open);
+    }
+
+    /** Opens a page and remembers the current one for goBack(). */
+    private void navigate(Runnable open)
+    {
+        if (currentPage != null)
+        {
+            history.push(currentPage);
+        }
+        currentPage = open;
+        open.run();
+    }
 
     /** Loads an FXML page into the content area and returns its controller. */
     protected <C> C showPage(String fxmlPath)
