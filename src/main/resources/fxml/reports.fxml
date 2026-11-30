@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<!-- Reports tab: search filters on top, table of reports on the left, details of the selected report on the right -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lostandfound.controller.ReportsController" spacing="10">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <!-- Search and filters -->
+    <HBox spacing="8">
+        <TextField fx:id="keywordField" promptText="Keyword" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="typeBox" promptText="Type"/>
+        <ComboBox fx:id="categoryBox" promptText="Category"/>
+        <ComboBox fx:id="statusBox" promptText="Status"/>
+    </HBox>
+    <HBox spacing="8">
+        <TextField fx:id="colorField" promptText="Color"/>
+        <TextField fx:id="locationField" promptText="Location" HBox.hgrow="ALWAYS"/>
+        <DatePicker fx:id="fromDate" promptText="From date"/>
+        <DatePicker fx:id="toDate" promptText="To date"/>
+        <Button text="Search" onAction="#onSearch" styleClass="primary" defaultButton="true"/>
+        <Button text="Clear" onAction="#onClear"/>
+    </HBox>
+
+    <HBox spacing="10" VBox.vgrow="ALWAYS">
+        <!-- The list of reports -->
+        <TableView fx:id="table" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="typeColumn" text="Type" prefWidth="60"/>
+                <TableColumn fx:id="titleColumn" text="Title" prefWidth="200"/>
+                <TableColumn fx:id="categoryColumn" text="Category" prefWidth="150"/>
+                <TableColumn fx:id="statusColumn" text="Status" prefWidth="90"/>
+                <TableColumn fx:id="dateColumn" text="Date" prefWidth="90"/>
+                <TableColumn fx:id="locationColumn" text="Location" prefWidth="150"/>
+            </columns>
+        </TableView>
+
+        <!-- Details of the selected report (scrolls if the text is long) -->
+        <ScrollPane fitToWidth="true" prefWidth="340" minWidth="340">
+        <VBox styleClass="box">
+            <Label text="Details" styleClass="section"/>
+            <ImageView fx:id="imageView" fitWidth="300" fitHeight="170" preserveRatio="true"/>
+            <Label fx:id="detailsLabel" wrapText="true" text="Select a report."/>
+            <HBox spacing="6">
+                <Button fx:id="editButton" text="Edit" onAction="#onEdit"/>
+                <Button fx:id="deleteButton" text="Delete" onAction="#onDelete"/>
+            </HBox>
+            <HBox spacing="6">
+                <ComboBox fx:id="newStatusBox" promptText="New status"/>
+                <Button fx:id="statusButton" text="Change status" onAction="#onChangeStatus"/>
+            </HBox>
+            <Button fx:id="claimButton" text="This is mine - claim it" onAction="#onClaim" styleClass="primary"/>
+            <Button fx:id="matchesButton" text="Find matches" onAction="#onFindMatches" styleClass="primary"/>
+        </VBox>
+        </ScrollPane>
+    </HBox>
+</VBox>

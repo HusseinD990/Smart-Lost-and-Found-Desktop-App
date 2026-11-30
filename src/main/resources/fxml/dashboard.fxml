@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Dashboard tab: numbers, three JavaFX charts and one custom Canvas chart -->
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lostandfound.controller.DashboardController" fitToWidth="true">
+    <VBox spacing="12">
+        <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+        <!-- Administrator filters -->
+        <HBox fx:id="filterBar" spacing="8" alignment="CENTER_LEFT">
+            <Label text="Filters:"/>
+            <DatePicker fx:id="fromDate" promptText="From date"/>
+            <DatePicker fx:id="toDate" promptText="To date"/>
+            <ComboBox fx:id="categoryBox" promptText="Any category"/>
+            <ComboBox fx:id="statusBox" promptText="Any status"/>
+            <Button text="Apply" onAction="#onApply" styleClass="primary"/>
+            <Button text="Reset" onAction="#onReset"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label fx:id="scopeLabel" styleClass="hint"/>
+            <ProgressIndicator fx:id="loading" prefWidth="24" prefHeight="24" visible="false"/>
+        </HBox>
+
+        <!-- Key numbers -->
+        <HBox fx:id="numbersBox" spacing="10">
+            <VBox styleClass="box" HBox.hgrow="ALWAYS"><Label text="Lost reports"/><Label fx:id="lostLabel" styleClass="big-number"/></VBox>
+            <VBox styleClass="box" HBox.hgrow="ALWAYS"><Label text="Found reports"/><Label fx:id="foundLabel" styleClass="big-number"/></VBox>
+            <VBox styleClass="box" HBox.hgrow="ALWAYS"><Label text="Open claims"/><Label fx:id="openClaimsLabel" styleClass="big-number"/></VBox>
+            <VBox styleClass="box" HBox.hgrow="ALWAYS"><Label text="Items returned"/><Label fx:id="returnedLabel" styleClass="big-number"/></VBox>
+            <VBox styleClass="box" HBox.hgrow="ALWAYS"><Label text="Claims approved / rejected"/><Label fx:id="decisionsLabel" styleClass="big-number"/></VBox>
+        </HBox>
+
+        <HBox spacing="10">
+            <PieChart fx:id="categoryChart" title="Reports by category" labelsVisible="false" prefHeight="300" HBox.hgrow="ALWAYS"/>
+            <BarChart fx:id="claimsChart" title="Claims by status" legendVisible="false" prefHeight="300" HBox.hgrow="ALWAYS">
+                <xAxis><CategoryAxis/></xAxis>
+                <yAxis><NumberAxis/></yAxis>
+            </BarChart>
+        </HBox>
+
+        <HBox spacing="10">
+            <LineChart fx:id="timeChart" title="Reports over time" prefHeight="300" HBox.hgrow="ALWAYS">
+                <xAxis><NumberAxis label="Days from today (0 = today)" forceZeroInRange="false"/></xAxis>
+                <yAxis><NumberAxis label="Reports"/></yAxis>
+            </LineChart>
+            <VBox fx:id="rateBox" styleClass="box" alignment="TOP_CENTER" prefWidth="240">
+                <Label text="Item return rate (custom Canvas)" styleClass="section"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>

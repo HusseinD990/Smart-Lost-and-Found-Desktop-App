@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<!-- New Report tab: one form for lost and found reports (also used to edit a report) -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lostandfound.controller.ReportFormController" spacing="20">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <GridPane hgap="10" vgap="10" HBox.hgrow="ALWAYS">
+        <Label fx:id="formTitle" text="New report" styleClass="title" GridPane.columnSpan="2"/>
+
+        <Label text="Type *" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="typeBox" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Title *" GridPane.rowIndex="2"/>
+        <TextField fx:id="titleField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Category *" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="categoryBox" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Date *" GridPane.rowIndex="4"/>
+        <DatePicker fx:id="datePicker" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Color" GridPane.rowIndex="5"/>
+        <TextField fx:id="colorField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Brand" GridPane.rowIndex="6"/>
+        <TextField fx:id="brandField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Location" GridPane.rowIndex="7"/>
+        <TextField fx:id="locationField" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <Label text="Description" GridPane.rowIndex="8"/>
+        <TextArea fx:id="descriptionArea" prefRowCount="3" wrapText="true" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+        <Label text="Distinguishing features" GridPane.rowIndex="9"/>
+        <TextArea fx:id="featuresArea" prefRowCount="2" wrapText="true" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+        <Label fx:id="errorLabel" styleClass="error" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+        <HBox spacing="8" GridPane.rowIndex="11" GridPane.columnIndex="1">
+            <Button text="Save" onAction="#onSave" styleClass="primary"/>
+            <Button text="Clear" onAction="#onClear"/>
+        </HBox>
+
+        <columnConstraints>
+            <ColumnConstraints minWidth="160"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+    </GridPane>
+
+    <!-- Photo -->
+    <VBox styleClass="box" prefWidth="300" minWidth="300" maxHeight="320">
+        <Label text="Photo" styleClass="section"/>
+        <ImageView fx:id="photoView" fitWidth="270" fitHeight="200" preserveRatio="true"/>
+        <HBox spacing="8">
+            <Button text="Choose photo..." onAction="#onChoosePhoto"/>
+            <Button text="Remove" onAction="#onRemovePhoto"/>
+        </HBox>
+        <Label text="JPG, PNG or GIF, max 5 MB" styleClass="hint"/>
+    </VBox>
+</HBox>

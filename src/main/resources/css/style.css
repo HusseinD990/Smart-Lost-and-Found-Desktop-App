@@ -1,0 +1,49 @@
+/* One small theme for the whole app */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f4f6f8;
+}
+
+.title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f766e;
+}
+
+.section {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-cursor: hand;
+}
+
+.primary {
+    -fx-background-color: #0f766e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.error {
+    -fx-text-fill: #dc2626;
+}
+
+.hint {
+    -fx-text-fill: #64748b;
+}
+
+.big-number {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f766e;
+}
+
+.box {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-padding: 12;
+    -fx-spacing: 8;
+}

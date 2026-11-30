@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lostandfound.controller.RegisterController"
+      spacing="10" alignment="CENTER">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+    <Label text="Create an account" styleClass="title"/>
+    <TextField fx:id="fullNameField" promptText="Full name"/>
+    <TextField fx:id="usernameField" promptText="Username"/>
+    <TextField fx:id="emailField" promptText="Email"/>
+    <PasswordField fx:id="passwordField" promptText="Password (at least 8 characters)"/>
+    <PasswordField fx:id="confirmField" promptText="Repeat password"/>
+    <Label fx:id="errorLabel" styleClass="error" wrapText="true"/>
+    <Button text="Register" onAction="#onRegister" styleClass="primary" maxWidth="Infinity" defaultButton="true"/>
+    <Hyperlink text="Back to login" onAction="#onBack"/>
+</VBox>

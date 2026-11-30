@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- The main window: a top bar and one tab per screen.
+     Each tab's content is in its own FXML file (fx:include), with its own controller. -->
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.lostandfound.controller.MainController">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="box">
+            <Label text="Smart Lost &amp; Found" styleClass="title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel"/>
+            <Button text="Log out" onAction="#onLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Dashboard">     <fx:include fx:id="dashboard" source="dashboard.fxml"/></Tab>
+            <Tab text="Reports">       <fx:include fx:id="reports" source="reports.fxml"/></Tab>
+            <Tab text="New Report">    <fx:include fx:id="reportForm" source="report_form.fxml"/></Tab>
+            <Tab text="Matches">       <fx:include fx:id="matches" source="matches.fxml"/></Tab>
+            <Tab text="Claims">        <fx:include fx:id="claims" source="claims.fxml"/></Tab>
+            <Tab text="Notifications"> <fx:include fx:id="notifications" source="notifications.fxml"/></Tab>
+        </TabPane>
+    </center>
+</BorderPane>

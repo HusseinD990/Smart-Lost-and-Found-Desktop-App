@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lostandfound.controller.LoginController"
+      spacing="10" alignment="CENTER">
+    <padding><Insets top="30" right="40" bottom="30" left="40"/></padding>
+
+    <Label text="Smart Lost &amp; Found" styleClass="title"/>
+    <TextField fx:id="usernameField" promptText="Username"/>
+    <PasswordField fx:id="passwordField" promptText="Password" onAction="#onLogin"/>
+    <Label fx:id="errorLabel" styleClass="error" wrapText="true"/>
+    <Button text="Log in" onAction="#onLogin" styleClass="primary" maxWidth="Infinity" defaultButton="true"/>
+    <Hyperlink text="No account? Register" onAction="#onGoToRegister"/>
+</VBox>

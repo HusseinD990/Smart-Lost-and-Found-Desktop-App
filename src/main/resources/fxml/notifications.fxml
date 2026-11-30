@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Notifications tab: notification center (read/unread) and the recent-activity timeline -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lostandfound.controller.NotificationsController" spacing="12">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <VBox spacing="8" HBox.hgrow="ALWAYS">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label fx:id="unreadLabel" styleClass="section"/>
+            <Button text="Mark all as read" onAction="#onMarkAllRead"/>
+        </HBox>
+        <ListView fx:id="notificationList" VBox.vgrow="ALWAYS"/>
+        <Label text="Click a notification to mark it as read." styleClass="hint"/>
+    </VBox>
+
+    <VBox spacing="8" prefWidth="420">
+        <Label text="Recent activity" styleClass="section"/>
+        <ListView fx:id="activityList" VBox.vgrow="ALWAYS"/>
+    </VBox>
+</HBox>
