@@ -1,65 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
 
+<!-- Matches tab: pick one of your lost reports, scan in the background, see ranked candidates and why they match -->
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.lostandfound.controller.MatchesController"
-      styleClass="page" spacing="16">
+      fx:controller="com.lostandfound.controller.MatchesController" spacing="10">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
 
-    <VBox spacing="4">
-        <Label text="Find Matches" styleClass="page-title"/>
-        <Label text="Pick one of your lost items: the engine compares it with every open found report and ranks the most likely ones." styleClass="muted" wrapText="true"/>
-    </VBox>
-
-    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
-        <Label text="Lost item" styleClass="field-label" minWidth="-Infinity"/>
-        <ComboBox fx:id="lostBox" promptText="Choose one of your open lost reports" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
-        <Button fx:id="scanButton" text="Scan for matches" onAction="#onScan" styleClass="primary-button" minWidth="-Infinity"/>
-        <Button fx:id="cancelButton" text="Cancel" onAction="#onCancel" styleClass="danger-button" minWidth="-Infinity"/>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="My lost item:"/>
+        <ComboBox fx:id="lostBox" prefWidth="350"/>
+        <Button fx:id="scanButton" text="Scan for matches" onAction="#onScan" styleClass="primary"/>
+        <Button fx:id="cancelButton" text="Cancel" onAction="#onCancel" disable="true"/>
     </HBox>
 
-    <VBox fx:id="scanArea" alignment="CENTER"/>
+    <!-- Scanning indicator: a dashed circle that spins while the task runs + a progress bar bound to the task -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Circle fx:id="spinner" radius="12" fill="TRANSPARENT" stroke="#0f766e" strokeWidth="3" visible="false"/>
+        <ProgressBar fx:id="progressBar" progress="0" prefWidth="300"/>
+        <Label fx:id="statusLabel" styleClass="hint"/>
+    </HBox>
 
-    <HBox spacing="20" VBox.vgrow="ALWAYS">
-        <VBox spacing="8" prefWidth="420" minWidth="360">
-            <HBox alignment="CENTER_LEFT">
-                <Label fx:id="resultsLabel" styleClass="field-label"/>
-                <Region HBox.hgrow="ALWAYS"/>
-            </HBox>
-            <ListView fx:id="resultsList" styleClass="match-list" VBox.vgrow="ALWAYS">
-                <placeholder>
-                    <Label fx:id="placeholderLabel" text="Choose a lost item and press &quot;Scan for matches&quot;." styleClass="empty-state" wrapText="true"/>
-                </placeholder>
-            </ListView>
+    <HBox spacing="10" VBox.vgrow="ALWAYS">
+        <VBox spacing="6" prefWidth="380">
+            <Label text="Candidates (best first)" styleClass="section"/>
+            <ListView fx:id="resultsList" VBox.vgrow="ALWAYS"/>
+            <Button fx:id="dismissButton" text="Not a match" onAction="#onDismiss" disable="true"/>
         </VBox>
 
-        <StackPane HBox.hgrow="ALWAYS">
-            <Label fx:id="selectHint" text="Select a candidate to see why it matches." styleClass="empty-state"/>
-            <ScrollPane fx:id="detailPane" fitToWidth="true" styleClass="page-scroll">
-                <VBox styleClass="card" spacing="14">
-                    <HBox spacing="10" alignment="CENTER_LEFT">
-                        <VBox spacing="2" HBox.hgrow="ALWAYS">
-                            <Label fx:id="candidateTitle" styleClass="section-title" wrapText="true"/>
-                            <Label fx:id="candidateMeta" styleClass="hint" wrapText="true"/>
-                        </VBox>
-                    </HBox>
-                    <VBox fx:id="explanationBox"/>
-                    <HBox spacing="10" alignment="CENTER_LEFT">
-                        <Button text="View report" onAction="#onViewReport" styleClass="secondary-button"/>
-                        <Button fx:id="claimButton" text="This is mine, claim it" onAction="#onClaim" styleClass="primary-button"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Button text="Not a match" onAction="#onDismiss" styleClass="danger-button"/>
-                    </HBox>
-                </VBox>
-            </ScrollPane>
-        </StackPane>
+        <!-- Original feature: the explanation of the selected match -->
+        <ScrollPane fitToWidth="true" HBox.hgrow="ALWAYS">
+            <VBox fx:id="explanationBox" styleClass="box">
+                <Label text="Select a candidate to see why it matches." styleClass="hint"/>
+            </VBox>
+        </ScrollPane>
     </HBox>
 </VBox>

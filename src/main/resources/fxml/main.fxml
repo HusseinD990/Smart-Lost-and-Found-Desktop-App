@@ -1,49 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
+<!-- The main window: a top bar and one tab per screen.
+     Each tab's content is in its own FXML file (fx:include), with its own controller. -->
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.lostandfound.controller.MainController"
-            styleClass="app-root">
+            fx:controller="com.lostandfound.controller.MainController">
 
-    <!-- Sidebar -->
-    <left>
-        <VBox styleClass="sidebar" spacing="4" prefWidth="230">
-            <padding><Insets top="24" right="14" bottom="18" left="14"/></padding>
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="box">
+            <Label text="Smart Lost &amp; Found" styleClass="title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userLabel"/>
+            <Button text="Log out" onAction="#onLogout"/>
+        </HBox>
+    </top>
 
-            <Label text="Lost &amp; Found" styleClass="sidebar-brand"/>
-            <VBox spacing="2" styleClass="sidebar-user">
-                <Label fx:id="userNameLabel" styleClass="sidebar-user-name"/>
-                <Label fx:id="userRoleLabel" styleClass="sidebar-user-role"/>
-            </VBox>
-
-            <Separator styleClass="sidebar-separator"/>
-
-            <Button fx:id="dashboardButton" text="Dashboard" onAction="#showDashboard" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button fx:id="reportLostButton" text="Report Lost Item" onAction="#showReportLost" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button fx:id="reportFoundButton" text="Report Found Item" onAction="#showReportFound" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button fx:id="browseButton" text="Browse Reports" onAction="#showBrowse" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button fx:id="matchesButton" text="Find Matches" onAction="#showMatches" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button fx:id="claimsButton" text="My Claims" onAction="#showClaims" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button fx:id="notificationsButton" text="Notifications" onAction="#showNotifications" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button fx:id="dataButton" text="Import / Export" onAction="#showDataTools" styleClass="nav-button" maxWidth="Infinity"/>
-            <Button fx:id="reviewClaimsButton" text="Review Claims" onAction="#showReviewClaims" styleClass="nav-button" maxWidth="Infinity"/>
-
-            <Region VBox.vgrow="ALWAYS"/>
-
-            <Button text="Log out" onAction="#onLogout" styleClass="nav-button, logout-button" maxWidth="Infinity"/>
-        </VBox>
-    </left>
-
-    <!-- Pages are loaded in here by MainController -->
     <center>
-        <StackPane fx:id="contentArea" styleClass="content-area"/>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+            <Tab text="Dashboard">     <fx:include fx:id="dashboard" source="dashboard.fxml"/></Tab>
+            <Tab text="Reports">       <fx:include fx:id="reports" source="reports.fxml"/></Tab>
+            <Tab text="New Report">    <fx:include fx:id="reportForm" source="report_form.fxml"/></Tab>
+            <Tab text="Matches">       <fx:include fx:id="matches" source="matches.fxml"/></Tab>
+            <Tab text="Claims">        <fx:include fx:id="claims" source="claims.fxml"/></Tab>
+            <Tab text="Notifications"> <fx:include fx:id="notifications" source="notifications.fxml"/></Tab>
+        </TabPane>
     </center>
 </BorderPane>

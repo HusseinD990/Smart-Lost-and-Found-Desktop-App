@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Claims tab: my claims with their history; administrators also get the review section -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lostandfound.controller.ClaimsController" spacing="10">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
+
+    <Label text="My claims" styleClass="section"/>
+    <HBox spacing="10">
+        <TableView fx:id="myClaimsTable" prefHeight="200" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="myItemColumn" text="Item" prefWidth="200"/>
+                <TableColumn fx:id="myStatusColumn" text="Status" prefWidth="110"/>
+                <TableColumn fx:id="myReasonColumn" text="Decision reason" prefWidth="250"/>
+            </columns>
+        </TableView>
+        <VBox spacing="6" prefWidth="330">
+            <Label text="History of the selected claim"/>
+            <ListView fx:id="historyList" prefHeight="160"/>
+            <Button fx:id="withdrawButton" text="Withdraw claim" onAction="#onWithdraw"/>
+        </VBox>
+    </HBox>
+
+    <!-- Only visible for administrators -->
+    <VBox fx:id="adminSection" spacing="8" VBox.vgrow="ALWAYS">
+        <Separator/>
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Review claims (administrator)" styleClass="section"/>
+            <ComboBox fx:id="statusFilter" promptText="All statuses"/>
+        </HBox>
+        <HBox spacing="10" VBox.vgrow="ALWAYS">
+            <TableView fx:id="allClaimsTable" HBox.hgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="allItemColumn" text="Item" prefWidth="200"/>
+                    <TableColumn fx:id="allClaimantColumn" text="Claimant" prefWidth="90"/>
+                    <TableColumn fx:id="allStatusColumn" text="Status" prefWidth="110"/>
+                    <TableColumn fx:id="allDateColumn" text="Submitted" prefWidth="140"/>
+                </columns>
+            </TableView>
+            <VBox spacing="6" prefWidth="330">
+                <Label text="Private ownership explanation:"/>
+                <Label fx:id="evidenceLabel" wrapText="true" styleClass="box"/>
+                <TextField fx:id="reasonField" promptText="Reason for the decision"/>
+                <HBox spacing="6">
+                    <Button text="Start review" onAction="#onStartReview"/>
+                    <Button text="Approve" onAction="#onApprove"/>
+                    <Button text="Reject" onAction="#onReject"/>
+                </HBox>
+                <Button text="Mark item as returned" onAction="#onMarkReturned"/>
+            </VBox>
+        </HBox>
+    </VBox>
+</VBox>

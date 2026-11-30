@@ -1,29 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ListView?>
-<?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.lostandfound.controller.NotificationsController"
-      styleClass="page" spacing="16">
+<!-- Notifications tab: notification center (read/unread) and the recent-activity timeline -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.lostandfound.controller.NotificationsController" spacing="12">
+    <padding><Insets top="12" right="12" bottom="12" left="12"/></padding>
 
-    <HBox alignment="CENTER_LEFT" spacing="10">
-        <VBox spacing="4" HBox.hgrow="ALWAYS">
-            <Label text="Notifications" styleClass="page-title"/>
-            <Label fx:id="summaryLabel" styleClass="muted"/>
-        </VBox>
-        <ToggleButton fx:id="unreadOnlyToggle" text="Unread only" styleClass="secondary-button" minWidth="-Infinity"/>
-        <Button fx:id="markAllButton" text="Mark all as read" onAction="#onMarkAllRead" styleClass="secondary-button" minWidth="-Infinity"/>
-    </HBox>
+    <VBox spacing="8" HBox.hgrow="ALWAYS">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label fx:id="unreadLabel" styleClass="section"/>
+            <Button text="Mark all as read" onAction="#onMarkAllRead"/>
+        </HBox>
+        <ListView fx:id="notificationList" VBox.vgrow="ALWAYS"/>
+        <Label text="Click a notification to mark it as read." styleClass="hint"/>
+    </VBox>
 
-    <ListView fx:id="notificationList" styleClass="notification-list" VBox.vgrow="ALWAYS">
-        <placeholder>
-            <Label text="You're all caught up." styleClass="empty-state"/>
-        </placeholder>
-    </ListView>
-    <Label text="Click a notification to open it. Possible matches are suggestions: check the details before claiming." styleClass="hint" wrapText="true"/>
-</VBox>
+    <VBox spacing="8" prefWidth="420">
+        <Label text="Recent activity" styleClass="section"/>
+        <ListView fx:id="activityList" VBox.vgrow="ALWAYS"/>
+    </VBox>
+</HBox>
